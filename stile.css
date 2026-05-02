@@ -1,0 +1,112 @@
+/* Animações */
+@keyframes piscar {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@keyframes girar { 
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes viagem-espacial {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes tremer {
+    0% { transform: translate(0); }
+    25% { transform: translate(2px, 2px); }
+    50% { transform: translate(-2px, -2px); }
+    75% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+/* Estilos */
+body {
+    background: linear-gradient(45deg, #1a1a1a, #9c0505, #4b0082, #1a1a1a); 
+    background-size: 400% 400%;  
+    animation: viagem-espacial 10s ease infinite;
+    margin: 0;
+    height: 100vh;
+    color: white;
+    overflow-x: hidden; 
+}
+
+img { 
+    width: 350px;
+    display: inline-block;
+    margin-top: 20px;
+    animation: piscar 5s infinite;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #00ff00;
+    cursor: pointer; /* Adicionei isso para você saber que dá pra clicar */
+}
+
+h1 {  
+    box-shadow: 0 0 20px #00ff00;
+    margin-left: 20px; /* Reduzi para caber na tela */
+    font-size: 30px;
+    display: inline-block;
+}
+
+h2 {
+    margin-left: 20px;
+    font-size: 50px;
+    display: inline-block; 
+    animation: girar 2s linear infinite;
+}
+
+.botao-compra {
+    background-color: #28a745;
+    color: white;
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto;
+    box-shadow: 0 0 20px #00ff00;
+}
+
+.botao-compra:hover {
+    animation: tremer 0.2s infinite;
+    background-color: #ff0000; /* Agora o botão fica vermelho ao tremer */
+}
+
+/* Responsividade para Celular */
+@media (max-width: 600px) {
+    h1, h2 {
+        margin-left: 0; 
+        margin-top: 20px;
+        text-align: center; 
+        display: block;
+        width: 100%;
+    }
+    img {
+        width: 80%;
+        display: block;
+        margin: 20px auto;
+    }
+    .botao-compra {
+        width: 90%;
+    }
+}
+/* --- ADICIONE APÓS A ÚLTIMA CHAVE DO SEU ARQUIVO --- */
+
+.vegeta {
+    position: absolute; /* Importante para o JS conseguir mover */
+    width: 150px;
+    z-index: 9999;
+    pointer-events: none; /* Faz o mouse "atravessar" o Vegeta para você conseguir clicar nos botões embaixo dele */
+    transition: all 0.1s ease-out; /* Dá uma leve suavizada na perseguição */
+    filter: drop-shadow(0 0 15px #00f2ff);
+}
+
+
+@keyframes flutuar {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-30px); }
+    100% { transform: translateY(0px); }
+}
